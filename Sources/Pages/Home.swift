@@ -3,9 +3,7 @@ import Raptor
 
 struct Home: Page {
     var title = "Home"
-    var description = "Jacob Pantuso — Full Stack Developer at Bell, building delightful apps for Apple platforms."
-
-    private let skills = ["Swift", "SwiftUI", "UIKit", "Core Data", "CloudKit", "TypeScript", "Node.js", "React"]
+    var description = "Jacob Pantuso — Technical Project Manager at Bell, building delightful apps for Apple platforms."
 
     // Compact pill that morphs in from the hero as it scrolls away
     private var miniNav: some HTML {
@@ -17,9 +15,9 @@ struct Home: Page {
                 .style(.custom("-webkit-text-fill-color", value: "transparent"))
                 .style(.custom("background-clip", value: "text"))
             HStack(spacing: .medium) {
-                Link("Projects", destination: "#projects")
+                Link("Projects", destination: "#projects-section")
                     .foregroundStyle(.primary)
-                Link("About", destination: "#about")
+                Link("About", destination: "#about-section")
                     .foregroundStyle(.primary)
             }
             .id("nav-links")
@@ -45,6 +43,7 @@ struct Home: Page {
             .style(.custom("box-shadow", value: "var(--card-shadow)"))
             .zIndex(1000)
             .opacity(0)
+            .style(.custom("visibility", value: "hidden"))
             .style(.custom("pointer-events", value: "none"))
             .style(.custom("white-space", value: "nowrap"))
     }
@@ -55,19 +54,21 @@ struct Home: Page {
                 Image(systemName: "envelope-fill")
                     .frame(width: 28, height: 28)
             }
-            .hoverEffect { $0.foregroundStyle(.white) }
+            .attribute("aria-label", "Email Jacob")
             Link(destination: "https://github.com/jacobpantuso") {
                 Image(systemName: "github")
                     .frame(width: 28, height: 28)
             }
-            .hoverEffect { $0.foregroundStyle(.white) }
+            .attribute("aria-label", "GitHub")
+            .attribute("target", "_blank")
+            .attribute("rel", "noopener noreferrer")
             Link(destination: "https://www.linkedin.com/in/jacob-pantuso-054b06156/") {
                 Image(systemName: "linkedin")
                     .frame(width: 28, height: 28)
             }
-            .hoverEffect {
-                $0.foregroundStyle(.white)
-            }
+            .attribute("aria-label", "LinkedIn")
+            .attribute("target", "_blank")
+            .attribute("rel", "noopener noreferrer")
         }
         .style(.gap(.px(24)))
         .id("hero-links")
@@ -111,7 +112,7 @@ struct Home: Page {
             .style(.custom("gap", value: "0.5em"))
         )
         let roleBadge: AnyHTML = AnyHTML(Group {
-            Label("Project Manager | AI Research & Performance @ Bell", systemImage: "building-fill")
+            Label("Technical Project Manager I | AI Operations @ Bell", systemImage: "building-fill")
                 .id("hero-role-badge")
                 .font(.small)
                 .fontWeight(.semibold)
@@ -149,6 +150,7 @@ struct Home: Page {
         .style(.gap(.px(24)))
         .style(.custom("width", value: "70%"))
         .style(.custom("height", value: "calc(100vh - 135px)"))
+        .style(.custom("min-height", value: "600px"))
         .style(.custom("flex-shrink", value: "0"))
         .style(.custom("scroll-snap-align", value: "start"))
         .style(.custom("scroll-snap-stop", value: "always"))
@@ -260,11 +262,31 @@ struct Home: Page {
                 var aboutEl = document.getElementById('about-section');
                 if (!projectsEl || !aboutEl) return;
 
+                // The page scrolls inside this container, so give it focus for keyboard scrolling.
+                container.setAttribute('tabindex', '-1');
+                container.focus({ preventScroll: true });
+
+                var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+                function scrollToTop(top) {
+                    container.scrollTo({ top: Math.max(0, top), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+                }
+
+                function isSmallScreen() {
+                    return window.matchMedia('(max-width: 767px)').matches;
+                }
+
+                // Distance to leave above a section so the floating nav never covers its heading.
+                function getSnapOffset() {
+                    if (window.matchMedia('(min-width: 1101px)').matches) return 72;
+                    var navHeight = miniNav.getBoundingClientRect().height || 0;
+                    return Math.max(isSmallScreen() ? 76 : 40, Math.round(navHeight + 24));
+                }
+
                 var nameLink = miniNav.querySelector('a');
                 if (nameLink) {
                     nameLink.addEventListener('click', function(e) {
                         e.preventDefault();
-                        container.scrollTo({ top: 0, behavior: 'smooth' });
+                        scrollToTop(0);
                     });
                 }
 
@@ -283,110 +305,29 @@ struct Home: Page {
 
                     links[0].addEventListener('click', function(e) {
                         e.preventDefault();
-                        container.scrollTo({ top: projectsEl.offsetTop - 72, behavior: 'smooth' });
+                        scrollToTop(projectsEl.offsetTop - getSnapOffset());
                     });
                     links[1].addEventListener('click', function(e) {
                         e.preventDefault();
-                        container.scrollTo({ top: aboutEl.offsetTop - 72, behavior: 'smooth' });
+                        scrollToTop(aboutEl.offsetTop - getSnapOffset());
                     });
                 }
 
                 // Redirect wheel events from outside the container (black margins) into it
                 document.addEventListener('wheel', function(e) {
+                    var modal = document.getElementById('emp-modal-overlay');
+                    if (modal && modal.classList.contains('open')) return;
                     if (!container.contains(e.target)) {
                         e.preventDefault();
                         container.scrollTop += e.deltaY;
                     }
                 }, { passive: false });
 
-                // iPhone gesture snapping: quick swipes advance sections, held drags snap back.
-                function isSmallScreen() {
-                    return window.matchMedia('(max-width: 767px)').matches;
-                }
-                var touchStartY = 0;
-                var touchLastY = 0;
-                var touchStartTime = 0;
-                var touchStartTop = 0;
-
-                function getSnapOffset() {
-                    return isSmallScreen() ? 16 : 72;
-                }
-
-                function getAnchors() {
-                    var snapOffset = getSnapOffset();
-                    return [
-                        0,
-                        Math.max(0, projectsEl.offsetTop - snapOffset),
-                        Math.max(0, aboutEl.offsetTop - snapOffset)
-                    ];
-                }
-
-                function nearestAnchorIndex(value, anchors) {
-                    var idx = 0;
-                    var dist = Math.abs(value - anchors[0]);
-                    for (var i = 1; i < anchors.length; i++) {
-                        var d = Math.abs(value - anchors[i]);
-                        if (d < dist) { dist = d; idx = i; }
-                    }
-                    return idx;
-                }
-
-                function smoothSnapTo(top) {
-                    container.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-                }
-
-                container.addEventListener('touchstart', function(e) {
-                    if (!isSmallScreen() || !e.touches || e.touches.length === 0) return;
-                    touchStartY = e.touches[0].clientY;
-                    touchLastY = touchStartY;
-                    touchStartTime = Date.now();
-                    touchStartTop = container.scrollTop;
-                }, { passive: true });
-
-                container.addEventListener('touchmove', function(e) {
-                    if (!isSmallScreen() || !e.touches || e.touches.length === 0) return;
-                    touchLastY = e.touches[0].clientY;
-                }, { passive: true });
-
-                container.addEventListener('touchend', function() {
-                    if (!isSmallScreen()) return;
-
-                    var anchors = getAnchors();
-                    var aboutTop = anchors[2];
-
-                    // Once user is in About, keep free-scroll behavior there.
-                    if (touchStartTop >= aboutTop - 8) return;
-
-                    var duration = Date.now() - touchStartTime;
-                    var deltaY = touchStartY - touchLastY;
-                    var absDelta = Math.abs(deltaY);
-                    var velocity = absDelta / Math.max(duration, 1); // px/ms
-
-                    var startIdx = nearestAnchorIndex(touchStartTop, anchors);
-                    var currentIdx = nearestAnchorIndex(container.scrollTop, anchors);
-
-                    var isQuickSwipe = (duration < 260 && absDelta > 28) || velocity > 0.65;
-                    var isHeldGesture = duration > 380;
-
-                    if (isHeldGesture) {
-                        smoothSnapTo(anchors[startIdx]);
-                        return;
-                    }
-
-                    if (isQuickSwipe) {
-                        var direction = deltaY > 0 ? 1 : -1;
-                        var targetIdx = Math.max(0, Math.min(anchors.length - 1, startIdx + direction));
-                        smoothSnapTo(anchors[targetIdx]);
-                        return;
-                    }
-
-                    smoothSnapTo(anchors[currentIdx]);
-                }, { passive: true });
-
                 function setLinkVisible(link, visible, isFirst) {
                     link.style.opacity = visible ? '1' : '0';
                     link.style.transform = visible ? 'scale(1)' : 'scale(0.8)';
                     link.style.pointerEvents = visible ? 'auto' : 'none';
+                    link.tabIndex = visible ? 0 : -1;
                     link.style.width = visible ? (isFirst ? w0 : w1) + 'px' : '0';
                     link.style.marginRight = (!visible && isFirst) ? '-16px' : '';
                     link.style.marginLeft = (!visible && !isFirst) ? '-16px' : '';
@@ -407,7 +348,9 @@ struct Home: Page {
                         miniNav.style.opacity = String(p);
                         miniNav.style.transform = 'translateX(-50%) scale(' + (0.85 + 0.15 * p).toFixed(3) + ')';
                         miniNav.style.pointerEvents = 'auto';
+                        miniNav.style.visibility = 'visible';
                     } else {
+                        miniNav.style.visibility = 'hidden';
                         miniNav.style.opacity = '0';
                         miniNav.style.transform = 'translateX(-50%) scale(0.85)';
                         miniNav.style.pointerEvents = 'none';
@@ -434,15 +377,16 @@ struct Home: Page {
                 }
 
                 container.addEventListener('scroll', update, { passive: true });
+                update();
 
                 // Scroll-driven background gradient with "throw" momentum
-                document.body.style.backgroundImage = [
+                container.style.backgroundImage = [
                     'radial-gradient(ellipse 100% 60% at 50% var(--grad-y), rgba(95,168,185,var(--grad-a1)) 0%, transparent 65%)',
                     'radial-gradient(ellipse 70% 50% at 12% calc(var(--grad-y) + 40%), rgba(58,123,213,var(--grad-a2)) 0%, transparent 60%)'
                 ].join(', ');
-                document.body.style.setProperty('--grad-y', '-20%');
-                document.body.style.setProperty('--grad-a1', '0.16');
-                document.body.style.setProperty('--grad-a2', '0.12');
+                container.style.setProperty('--grad-y', '-20%');
+                container.style.setProperty('--grad-a1', '0.16');
+                container.style.setProperty('--grad-a2', '0.12');
 
                 var gradY = -20, gradVel = 0, prevGradST = 0, gradRaf = null;
 
@@ -456,21 +400,21 @@ struct Home: Page {
                     var tgt = nat + gradVel;
                     gradY += (tgt - gradY) * 0.1;
                     gradVel *= 0.82;
-                    document.body.style.setProperty('--grad-y', gradY.toFixed(2) + '%');
+                    container.style.setProperty('--grad-y', gradY.toFixed(2) + '%');
 
                     var maxScroll = container.scrollHeight - container.clientHeight;
                     var prog = maxScroll > 0 ? Math.min(container.scrollTop / maxScroll, 1) : 0;
                     var dark = document.documentElement.getAttribute('data-color-scheme') === 'dark';
                     var a1 = dark ? (0.22 + prog * 0.30) : (0.16 + prog * 0.24);
                     var a2 = dark ? (0.18 + prog * 0.26) : (0.12 + prog * 0.20);
-                    document.body.style.setProperty('--grad-a1', a1.toFixed(3));
-                    document.body.style.setProperty('--grad-a2', a2.toFixed(3));
+                    container.style.setProperty('--grad-a1', a1.toFixed(3));
+                    container.style.setProperty('--grad-a2', a2.toFixed(3));
 
                     if (Math.abs(tgt - gradY) > 0.1 || Math.abs(gradVel) > 0.2) {
                         gradRaf = requestAnimationFrame(gradTick);
                     } else {
                         gradY = nat;
-                        document.body.style.setProperty('--grad-y', nat.toFixed(2) + '%');
+                        container.style.setProperty('--grad-y', nat.toFixed(2) + '%');
                         gradRaf = null;
                     }
                 }
