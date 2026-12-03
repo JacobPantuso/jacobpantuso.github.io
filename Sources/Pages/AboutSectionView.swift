@@ -116,7 +116,11 @@ struct ExperienceSection: HTML {
                     company: "Bell",
                     role: "Technical Project Manager I | AI Operations",
                     period: "Oct 2026 – Present",
-                    summary: "Stepped into a Technical Project Manager role in AI Operations at Bell in October 2026.",
+                    summary: [
+                        "Leading end-to-end technical delivery of Agent Assist, Google's next-generation AI tool for our frontline call centres.",
+                        "Leading the design and delivery of an AI Portfolio Update hub that keeps stakeholders informed on AI initiatives.",
+                        "Guiding the team through technical discussions and aligning stakeholders on scope and direction."
+                    ].joined(separator: "<br>"),
                     gradient: "linear-gradient(-20deg, #ff4d4d, #b40000)",
                     skills: []
                 )
