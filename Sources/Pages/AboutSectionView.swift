@@ -28,7 +28,8 @@ struct AboutSectionView: HTML {
         .style(.flexDirection(.column))
         .style(.flexShrink(0))
         .style(.alignItems(.center))
-        .style(.height(.vh(100)))
+        .style(.custom("min-height", value: "100vh"))
+        .style(.custom("padding-bottom", value: "48px"))
 
         return outer
     }
@@ -70,7 +71,7 @@ struct WhoAmI: HTML {
                         .style(.custom("-webkit-background-clip", value: "text"))
                         .style(.custom("-webkit-text-fill-color", value: "transparent"))
                         .style(.custom("background-clip", value: "text"))
-                    Text(", a Full Stack developer with a passion for designing and implementing thoughtful digital experiences. I am currently working at Bell as a Project Manager, specializing in AI Research & Performance.")
+                    Text(", a Full Stack developer with a passion for designing and implementing thoughtful digital experiences. I am currently working at Bell as a Technical Project Manager in AI Operations.")
                         .font(.system(size: 16))
                         .foregroundStyle(.secondary)
                         .style(.custom("display", value: "inline"))
@@ -105,7 +106,7 @@ struct ExperienceSection: HTML {
             Text("Experience")
                 .font(.title2)
                 .fontWeight(.bold)
-            Text("Click a card to view more information.")
+            Text("Select a card to view more information.")
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .style(.custom("max-width", value: "560px"))
@@ -113,39 +114,68 @@ struct ExperienceSection: HTML {
                 EmploymentCard(
                     logoSrc: "/bell.png",
                     company: "Bell",
-                    role: "Project Manager - AI Research & Performance",
-                    period: "May 2026 – Present",
-                    summary: "Leading strategic AI research and performance initiatives to optimize sales operations, leveraging automatic and intelligent insights to drive operational eﬃciency and revenue growth.",
+                    role: "Technical Project Manager I | AI Operations",
+                    period: "Oct 2026 – Present",
+                    summary: [
+                        "Leading end-to-end technical delivery of Agent Assist, Google's next-generation AI tool for our frontline call centres.",
+                        "Leading the design and delivery of an AI Portfolio Update hub that keeps stakeholders informed on AI initiatives.",
+                        "Guiding the team through technical discussions and aligning stakeholders on scope and direction."
+                    ].joined(separator: "<br>"),
                     gradient: "linear-gradient(-20deg, #ff4d4d, #b40000)",
-                    skills: ["Project management", "Python", "Gemini Enterprise", "Google Cloud Platform", "Data Analysis"]
+                    skills: []
                 )
                 EmploymentCard(
                     logoSrc: "/bell.png",
                     company: "Bell",
-                    role: "Full Stack Developer - Online Ordering Experience",
+                    role: "Project Manager | AI Research & Performance",
+                    period: "May 2026 – Oct 2026",
+                    summary: [
+                        "Led end-to-end sales enablement projects, leveraging AI tools to empower frontline agents and boost performance.",
+                        "Developed new Gemini-powered features in the Sales Culture Hub, a centralized insights platform for sales agents and team leads.",
+                        "Designed and launched a pilot sales performance dashboard powered by Gemini-based analytics to help Project Managers uncover hidden insights.",
+                        "Worked with Google Cloud Platform and BigQuery to build, query, and optimize large-scale agent data systems."
+                    ].joined(separator: "<br>"),
+                    gradient: "linear-gradient(-20deg, #ff4d4d, #b40000)",
+                    skills: ["Project management", "Gemini", "Google Cloud Platform", "BigQuery", "Data analysis"]
+                )
+                EmploymentCard(
+                    logoSrc: "/bell.png",
+                    company: "Bell",
+                    role: "Full Stack Developer | Online Ordering Experience",
                     period: "Sep 2025 – May 2026",
-                    summary: "Building responsive, component-driven UIs in cross-functional teams. <br>Rotating through multiple business units in Bell's Graduate Leadership Program — gaining experience across operations, strategy, and people management.",
+                    summary: [
+                        "Built responsive, component-driven UIs in cross-functional teams to deliver meaningful, customer-focused software.",
+                        "Leveraged new AI/ML technologies to automate platform upgrades and migrations.",
+                        "Analyzed and refined production software to identify customer-impacting bugs and defects.",
+                        "Rotated through multiple business units in Bell's Graduate Leadership Program ('25 cohort) to gain diverse technical experience."
+                    ].joined(separator: "<br>"),
                     gradient: "linear-gradient(-20deg, #ff4d4d, #b40000)",
                     skills: ["Angular", "TypeScript", "Node", "Containerization", "CI/CD", "Agile"]
                 )
                 EmploymentCard(
                     logoSrc: "/tmu-icon.png",
                     company: "Toronto Metropolitan University",
-                    role: "Orientation & Events Facilitator - Student Affairs",
+                    role: "Orientation & Campus Events Facilitator",
                     period: "Jan 2025 – Sep 2025",
-                    summary: "Led Central Orientation Week programming for 5,000+ students, mentored a team of 10 staff, and implemented a digital experience that streamlined navigation for incoming first-years.",
+                    summary: [
+                        "Led and mentored a team of 8 student staff in planning, coordinating, and executing 50+ Orientation events.",
+                        "Welcomed 5,000+ new students to campus by creating opportunities to build community and explore resources.",
+                        "Streamlined event operations with digital tools, including interactive campus map software and unique QR codes, to improve navigation for new students.",
+                        "Collaborated with campus stakeholders, departments, and student organizations to align Orientation programming with institutional goals."
+                    ].joined(separator: "<br>"),
                     gradient: "linear-gradient(-20deg, #005DA0, #FBBA00)",
                     skills: ["Organized", "Time-management", "People management", "High pressure"]
                 )
             }
             .id("exp-cards")
-            .style(.gap(.px(16)))
-            .style(.alignItems(.stretch))
-            .style(.display(.flex))
-            .style(.flexDirection(.row))
-            .style(.flexWrap(.wrap))
+            .style(.custom("display", value: "grid"))
+            .style(.custom("grid-template-columns", value: "repeat(2, minmax(0, 1fr))"))
+            .style(.custom("gap", value: "16px"))
+            .style(.custom("width", value: "100%"))
+            .style(.custom("max-width", value: "920px"))
             .margin(.top, .medium)
         }
+        .style(.custom("width", value: "100%"))
         .margin(.top, .large)
     }
 }
@@ -224,15 +254,18 @@ struct EmploymentCard: HTML {
         }
         .padding(.all, .large)
         .cornerRadius(20)
-        .frame(minWidth: 340)
         .style(.cursor(.pointer))
-        .style(.custom("flex", value: "1"))
+        .style(.custom("min-width", value: "0"))
+        .style(.custom("box-sizing", value: "border-box"))
         .style(.gap(.px(20)))
         .background(.secondaryBackground)
         .style(.custom("border", value: "1px solid var(--divider)"))
         .style(.custom("box-shadow", value: "var(--card-shadow)"))
         .attribute("data-emp-card", "true")
         .attribute("data-card", "true")
+        .attribute("role", "button")
+        .attribute("tabindex", "0")
+        .attribute("aria-haspopup", "dialog")
         .attribute("data-employment", [role, company, period, summary, gradient, logoSrc, skills.joined(separator: "|")].joined(separator: "\t"))
     }
 }

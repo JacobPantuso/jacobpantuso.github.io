@@ -15,12 +15,12 @@ struct ProjectsSectionView: HTML {
         let carousel = Section {
             Section {
                 ProjectCard(
-                    title: "myIONIQ",
-                    category: "iOS App",
-                    tags: ["iOS", "SwiftUI", "CloudKit"],
-                    description: "A visually stuning SwiftUI native replacement to Hyundai's traditional myHyundai BlueLink service.",
-                    links: [("Source", "https://github.com/JacobPantuso/myIONIQ")],
-                    gradient: "linear-gradient(-20deg, #0a0f1a, #0e2d3a)",
+                    title: "Numen",
+                    category: "iOS App · Early Beta",
+                    tags: ["iOS", "SwiftUI", "CarPlay", "Watch"],
+                    description: "A companion app for Hyundai and Kia e-GMP EVs. Remote control, live charging data, and CarPlay directions, from phone to dash.",
+                    links: [("Website", "https://jacobpantuso.ca/numen/")],
+                    gradient: "linear-gradient(-20deg, #14161a, #e8633a)",
                 )
                 ProjectCard(
                     title: "Portfolio Website",
@@ -31,12 +31,12 @@ struct ProjectsSectionView: HTML {
                     gradient: "linear-gradient(-20deg, #d496e9, #a635a4)",
                 )
                 ProjectCard(
-                    title: "Weather React",
-                    category: "Utility",
-                    tags: ["React", "JavaScript"],
-                    description: "Weather React is a data-driven weather webpage built with ReactJS.",
-                    links: [("Source", "https://github.com/JacobPantuso/weather-react")],
-                    gradient: "linear-gradient(-20deg, #eaff00, #ff6600)",
+                    title: "ccNC for Gen5W",
+                    category: "Android",
+                    tags: ["Android", "Java", "Infotainment"],
+                    description: "Hyundai and Kia's newest ccNC infotainment look on Gen5W head units.",
+                    links: [("Source", "https://github.com/JacobPantuso/ccnc-gen5w")],
+                    gradient: "linear-gradient(-20deg, #0b1f3a, #1f6feb)",
                 )
             }
             .style(.custom("display", value: "flex"))
@@ -62,7 +62,7 @@ struct ProjectsSectionView: HTML {
         .style(.custom("width", value: "100%"))
         .style(.custom("display", value: "flex"))
         .style(.custom("flex-direction", value: "column"))
-        .style(.height(.vh(100)))
+        .style(.custom("min-height", value: "100vh"))
 
         return outer
             .style(.custom("gap", value: "24px"))
@@ -104,6 +104,7 @@ struct ProjectCard: HTML {
                         .labelIconToTitleSpacing(6)
                 }
                 .attribute("target", "_blank")
+                .attribute("rel", "noopener noreferrer")
                 .style(.custom("color", value: "white"))
                 .style(.custom("font-size", value: "0.8rem"))
                 .style(.custom("background", value: "rgba(255,255,255,0.16)"))
@@ -133,13 +134,14 @@ struct ProjectCard: HTML {
                     .font(.xSmall)
                     .fontWeight(.medium)
                     .foregroundStyle(.accent)
-                    .padding(.vertical, .small)
-                    .padding(.horizontal, .small)
+                    .style(.custom("padding", value: "5px 12px"))
+                    .style(.custom("margin", value: "0"))
                     .background(.tertiaryBackground)
                     .cornerRadius(999)
             }
         }
         .style(.custom("flex-wrap", value: "wrap"))
+        .style(.custom("gap", value: "8px"))
 
         let cardBody = Section {
             tagRow

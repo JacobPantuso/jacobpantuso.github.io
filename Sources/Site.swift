@@ -19,7 +19,7 @@ struct PortfolioSite: Site {
     var url = URL(static: "https://jacobpantuso.ca")
 
     var author = "Jacob Pantuso"
-    var description: String? = "Full Stack Developer at Bell, building delightful apps for Apple platforms."
+    var description: String? = "Technical Project Manager at Bell, building delightful apps for Apple platforms."
 
     nonisolated var prettifyHTML: Bool { false }
 
