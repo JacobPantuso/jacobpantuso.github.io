@@ -31,12 +31,12 @@ struct ProjectsSectionView: HTML {
                     gradient: "linear-gradient(-20deg, #d496e9, #a635a4)",
                 )
                 ProjectCard(
-                    title: "Weather React",
-                    category: "Utility",
-                    tags: ["React", "JavaScript"],
-                    description: "Weather React is a data-driven weather webpage built with ReactJS.",
-                    links: [("Source", "https://github.com/JacobPantuso/weather-react")],
-                    gradient: "linear-gradient(-20deg, #eaff00, #ff6600)",
+                    title: "ccNC for Gen5W",
+                    category: "Android",
+                    tags: ["Android", "Java", "Infotainment"],
+                    description: "Hyundai and Kia's newest ccNC infotainment look on Gen5W head units: a new launcher plus Climate, EV, Media and Settings apps, in one reversible package.",
+                    links: [("Source", "https://github.com/JacobPantuso/ccnc-gen5w")],
+                    gradient: "linear-gradient(-20deg, #0b1f3a, #1f6feb)",
                 )
             }
             .style(.custom("display", value: "flex"))
