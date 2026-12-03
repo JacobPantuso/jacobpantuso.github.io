@@ -34,7 +34,7 @@ struct ProjectsSectionView: HTML {
                     title: "ccNC for Gen5W",
                     category: "Android",
                     tags: ["Android", "Java", "Infotainment"],
-                    description: "Hyundai and Kia's newest ccNC infotainment look on Gen5W head units: a new launcher plus Climate, EV, Media and Settings apps, in one reversible package.",
+                    description: "Hyundai and Kia's newest ccNC infotainment look on Gen5W head units.",
                     links: [("Source", "https://github.com/JacobPantuso/ccnc-gen5w")],
                     gradient: "linear-gradient(-20deg, #0b1f3a, #1f6feb)",
                 )
@@ -134,13 +134,14 @@ struct ProjectCard: HTML {
                     .font(.xSmall)
                     .fontWeight(.medium)
                     .foregroundStyle(.accent)
-                    .padding(.vertical, .small)
-                    .padding(.horizontal, .small)
+                    .style(.custom("padding", value: "5px 12px"))
+                    .style(.custom("margin", value: "0"))
                     .background(.tertiaryBackground)
                     .cornerRadius(999)
             }
         }
         .style(.custom("flex-wrap", value: "wrap"))
+        .style(.custom("gap", value: "8px"))
 
         let cardBody = Section {
             tagRow
