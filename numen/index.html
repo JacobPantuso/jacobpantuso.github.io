@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Numen</title>
-<meta name="description" content="Numen is a companion app for Hyundai and Kia e-GMP EVs on iPhone, CarPlay and Apple Watch: remote control, live charging data, and CarPlay directions for a fully integrated experience.">
+<meta name="description" content="Numen is a companion app for Hyundai and Kia e-GMP EVs on iPhone, CarPlay and Apple Watch: remote control, live charging data, hands-free locking and directions in CarPlay and on the dash.">
 <meta property="og:title" content="Numen">
 <meta property="og:description" content="Your EV, from phone to dash. A companion app for Hyundai and Kia e-GMP EVs on iPhone, CarPlay and Apple Watch.">
 <meta property="og:image" content="https://jacobpantuso.ca/numen/images/app-icon.png">
@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/numen.css?v=20261015b">
-<script src="assets/numen.js?v=20261015b" defer></script>
+<link rel="stylesheet" href="assets/numen.css?v=20261215">
+<script src="assets/numen.js?v=20261215" defer></script>
 </head>
 <body>
 
@@ -24,114 +24,167 @@
     <a class="brand" href="./"><img src="images/app-icon.png" alt="">Numen</a>
     <nav aria-label="Main">
       <a href="#features" class="hide-sm">Features</a>
+      <a href="#hands-free" class="hide-sm">Hands-Free</a>
       <a href="#hardware" class="hide-sm">Hardware</a>
       <a href="docs/">Docs</a>
       <a href="docs/getting-started.html#join" class="cta">Join the Beta</a>
-      <button class="theme-btn" type="button" aria-label="Toggle colour scheme">☀</button>
+      <button class="theme-btn" type="button" aria-label="Toggle colour scheme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <a class="announce" href="https://buymeacoffee.com/jacobpantuso" target="_blank" rel="noopener">
-    <span class="announce-icon" aria-hidden="true">☕</span>
-    <span class="announce-text">I love building experiences that make owning an EV a little better, and Numen will always be free because of that. If you are enjoying Numen, a coffee helps keep it going, and I appreciate every bit of support for the time that goes into it.</span>
-    <span class="announce-cta">Buy Me a Coffee →</span>
-  </a>
-
   <section class="hero">
     <div>
-      <span class="status"><i></i>Early Beta · TestFlight · iOS 27</span>
       <h1>Your EV, From Phone to Dash.</h1>
-      <p class="lede">Numen is a companion app for Hyundai and Kia e-GMP EVs. Remote control, live charging data, and CarPlay directions for a fully integrated experience.</p>
+      <p class="lede">Numen is a companion app for Hyundai and Kia e-GMP EVs. Control the car, see live charging data, and get directions in CarPlay and on the dash.</p>
       <div class="actions"><a class="btn" href="docs/getting-started.html#join">Join the Beta</a><a class="btn ghost" href="docs/">Read the Docs</a></div>
-      <p class="platforms">Platforms<b>iPhone · CarPlay · Watch</b></p>
+      <dl class="meta">
+        <div><dt>Platforms</dt><dd>iPhone · CarPlay · Watch</dd></div>
+        <div><dt>Status</dt><dd><i class="dot" aria-hidden="true"></i>Early Beta on TestFlight</dd></div>
+      </dl>
     </div>
     <div class="stage hero-stage">
-      <img class="phone" src="images/home.webp" alt="Numen home screen with range, charge and controls" width="551" height="1200">
-      <img class="phone" src="images/charge.webp" alt="Numen charge screen with charge limits" width="551" height="1200">
+      <video class="phone" src="images/clips/home-charging.mp4" poster="images/clips/home-charging.jpg" width="600" height="1304" autoplay muted loop playsinline preload="metadata" aria-label="Numen home while charging: the charge band fills as the 3D car turns around and back"></video>
+      <img class="phone" src="images/app-charge.jpg" alt="The Energy screen with charge limits, a charge schedule and the time to 80%" width="552" height="1200">
     </div>
   </section>
 
   <section class="section" id="features"><div class="row">
     <div>
-      <div class="label">Control</div>
       <h2>Your Car, From Anywhere.</h2>
       <p class="sub">Check on the car and control it without walking out to it.</p>
       <ul class="facts">
-        <li><b>Remote Commands</b><p>Lock, climate, charging, horn and lights from anywhere, secured with Face ID.</p></li>
+        <li><b>Remote Commands</b><p>Lock, unlock, climate and charging from anywhere, behind Face ID.</p></li>
+        <li><b>Your Car in 3D</b><p>Your model in its own paint colour. Spin it with a finger, and watch warm or cool air move through the cabin while climate runs.</p></li>
         <li><b>Surround View</b><p>See all four cameras from anywhere. Available in Canada and the US.</p></li>
-        <li><b>Rich Interface</b><p>Range, charge and climate at a glance, with your car shown in its exact paint colour.</p></li>
       </ul>
     </div>
-    <div class="stage"><img class="phone" src="images/home-midnight.webp" alt="Numen home screen in the Midnight palette" loading="lazy" width="551" height="1200"></div>
+    <div class="stage screen-stage">
+      <video src="images/clips/climate.mp4" poster="images/clips/climate.jpg" width="900" height="804" autoplay muted loop playsinline preload="none" aria-label="The 3D IONIQ 6 on the home screen with warm air flowing through the cabin"></video>
+    </div>
   </div></section>
 
   <section class="section"><div class="row flip">
     <div>
-      <div class="label">Charging</div>
       <h2>Every Charge, Recorded.</h2>
-      <p class="sub">Track every session with real charge power, recorded minute by minute from the car itself.</p>
+      <p class="sub">With the OBD-II adapter, Numen reads charge power from the car once a minute.</p>
       <ul class="facts">
-        <li><b>Power Curves</b><p>Review energy added, charge time and peak power for every session.</p></li>
-        <li><b>Complete History</b><p>Capture every charge, even the ones that happen while you're away.</p></li>
-        <li><b>Real Charge Power</b><p>Measure the power the car actually receives, not an estimate.</p></li>
+        <li><b>Power Curves</b><p>Energy added, time and peak power for each session.</p></li>
+        <li><b>Complete History</b><p>Charges still get saved when your phone isn't near the car.</p></li>
+        <li><b>Real Charge Power</b><p>Read from the car, not guessed from the battery percentage.</p></li>
       </ul>
     </div>
-    <div class="stage"><img class="phone" src="images/charge-session.webp" alt="A recorded charging session with its power curve" loading="lazy" width="551" height="1200"></div>
+    <div class="stage"><img class="phone" src="images/app-session.jpg" alt="A recorded DC fast charge: 18 to 74 percent in 27 minutes, peaking at 178 kW, with its charging curve" loading="lazy" width="552" height="1200"></div>
   </div></section>
 
+  <section class="section" id="hands-free"><div class="row">
+    <div>
+      <h2>Locks Behind You. Opens as You Return.</h2>
+      <p class="sub">With the WiCAN on the harness, your iPhone is the key. Walk away and the car locks. Walk back and it's open before you reach the handle.</p>
+      <ul class="facts">
+        <li><b>Walk-Away Lock</b><p>Locks the car once a drive ends and you walk off. Choose a short, medium or long distance.</p></li>
+        <li><b>Approach Unlock</b><p>Unlocks as you walk back, for up to 48 hours after a walk-away lock. Off until you turn it on.</p></li>
+        <li><b>Excluded Places</b><p>List the places where the car shouldn't unlock itself, like a parking garage at work.</p></li>
+      </ul>
+    </div>
+    <figure class="stage walk" aria-label="Diagram: as you walk away from the car it locks, and as you walk back it unlocks">
+      <svg viewBox="0 0 520 360" role="img" aria-hidden="true">
+        <circle class="range" cx="130" cy="180" r="150"/>
+        <circle class="range inner" cx="130" cy="180" r="90"/>
+        <text class="range-label" x="290" y="146">Lock distance</text>
+        <g class="car">
+          <rect x="62" y="150" width="136" height="60" rx="26"/>
+          <rect class="glass" x="104" y="158" width="58" height="44" rx="14"/>
+        </g>
+        <g class="badge">
+          <circle cx="130" cy="104" r="22"/>
+          <g class="lock-open"><rect x="120" y="102" width="20" height="15" rx="3"/><path d="M124 102v-5a6 6 0 0 1 11.5-2.4"/></g>
+          <g class="lock-shut"><rect x="120" y="102" width="20" height="15" rx="3"/><path d="M124 102v-5a6 6 0 0 1 12 0v5"/></g>
+        </g>
+        <g class="walker"><circle class="pulse" cx="0" cy="0" r="16"/><circle class="you" cx="0" cy="0" r="8"/></g>
+      </svg>
+      <figcaption class="walk-state"><span class="s1">Parked · Unlocked</span><span class="s2">Walking Away</span><span class="s3">Locked</span><span class="s4">Walking Back</span><span class="s5">Unlocked</span></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="section" id="shortcuts">
+    <div class="split-head">
+      <h2>Siri and Shortcuts.</h2>
+      <p class="sub">Sixteen actions for Shortcuts, Siri, the Action button and your own automations. Unlocking still asks for Face ID.</p>
+    </div>
+    <ul class="actions">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span>Lock Vehicle</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.5"/></svg><span>Unlock Vehicle</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-1.6-1.2-2.6-3.6-1.7-5.8.8-1.9 3.9-1.7 3.9.6 0 1.9-.9 3.4-2.2 5.2z"/><path d="M12 12c-1.6-1.2-2.6-3.6-1.7-5.8.8-1.9 3.9-1.7 3.9.6 0 1.9-.9 3.4-2.2 5.2z" transform="rotate(120 12 12)"/><path d="M12 12c-1.6-1.2-2.6-3.6-1.7-5.8.8-1.9 3.9-1.7 3.9.6 0 1.9-.9 3.4-2.2 5.2z" transform="rotate(240 12 12)"/></svg><span>Start Climate</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 4h2.2a1 1 0 0 1 1 .9l.9 8.1H17a2 2 0 0 1 2 2v1.5H9.3a2 2 0 0 1-2-1.7L6.6 5.1A1 1 0 0 1 7.6 4z"/><path d="M9 16.5 8 20M17 16.5v3.5"/><path d="M15 3.5c-.9 1.2.9 2.3 0 3.5M18.5 3.5c-.9 1.2.9 2.3 0 3.5"/></svg><span>Set Seat Climate</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3"/><path d="M8 3.5c-1 1.2 1 2.3 0 3.5M12 3.5c-1 1.2 1 2.3 0 3.5"/></svg><span>Battery Preconditioning</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3"/><rect x="5.5" y="10.5" width="7" height="4" rx=".5" fill="currentColor" stroke="none"/></svg><span>Check Battery Level</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg><span>Check Charging Status</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Check Lock Status</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg><span>Check Climate Status</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v3M19 16v3"/><path d="M3.5 16h17v-3.5l-2-5.5a2 2 0 0 0-1.9-1.3H7.4A2 2 0 0 0 5.5 7l-2 5.5z"/><path d="M3.5 12h17"/><circle cx="7.5" cy="14" r=".6" fill="currentColor"/><circle cx="16.5" cy="14" r=".6" fill="currentColor"/></svg><span>Check Vehicle Status</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-5"/><path d="M4 18h16"/></svg><span>Get Current Status</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><span>Fetch Vehicle Status</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Find My Car</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 20l7-4 7 4z"/></svg><span>Navigate</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search Nearby</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/></svg><span>Plan EV Trip</span></li>
+    </ul>
+    <p class="more">Siri knows the common ones without setup. Try “Lock my car with Numen” or “Where did I park with Numen”.</p>
+  </section>
+
   <section class="section">
-    <div class="label">CarPlay</div>
     <h2>Navigation Built Around Range.</h2>
-    <p class="sub">Plan any trip with live traffic, lane guidance and charging stops tailored to every leg.</p>
-    <img class="wide-shot" src="images/carplay-highway.jpg" alt="Numen in CarPlay on the Don Valley Parkway with lane guidance" loading="lazy" width="2000" height="750">
+    <p class="sub">Live traffic, lane guidance, and charging stops picked for each leg of the trip.</p>
+    <img class="wide-shot" src="images/carplay-highway.jpg" alt="Numen in CarPlay on the Don Valley Parkway with lane guidance" loading="lazy" width="1920" height="720">
+    <div class="shot-pair">
+      <img src="images/carplay-charging-plan.jpg" alt="Numen's charging plan in CarPlay for a trip to Ottawa, with two charging stops" loading="lazy" width="1920" height="720">
+      <img src="images/carplay-search.jpg" alt="Search in Numen on CarPlay, with EV charging, restaurants and other categories" loading="lazy" width="1920" height="720">
+    </div>
     <div class="cells">
-      <div><h3>Smart Charging Stops</h3><p>Charge only as much as the next leg needs, never a flat 80%.</p></div>
-      <div><h3>Favourite Routes</h3><p>Get your preferred route first, learned from how you drive.</p></div>
-      <div><h3>Lanes and Incidents</h3><p>See every lane ahead, plus crashes, closures and construction.</p></div>
-      <div><h3>Battery Warm-Up</h3><p>Arrive at DC fast chargers ready to charge at full speed.</p></div>
+      <div><h3>Charging Stops</h3><p>Each stop charges as much as the next leg needs, not a flat 80%.</p></div>
+      <div><h3>Favourite Routes</h3><p>The way you usually drive comes up first.</p></div>
+      <div><h3>Lanes and Incidents</h3><p>Lane arrows before each turn, plus crashes, closures and construction.</p></div>
+      <div><h3>Battery Warm-Up</h3><p>Warms the battery on the way to a fast charger so it charges faster.</p></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="label">Cluster and HUD</div>
     <h2>Directions Where You're Already Looking.</h2>
-    <p class="sub">View turn-by-turn directions, street names and lane guidance right on your instrument cluster and head-up display.</p>
+    <p class="sub">Turns, street names and lanes show on the instrument cluster and head-up display.</p>
     <figure class="hud">
       <img class="hud-photo" src="images/hud.jpg" alt="The IONIQ 6 head-up display showing a left turn onto Don Mills Road with lanes" loading="lazy">
       <img class="hud-inset" src="images/carplay-city.jpg" alt="The same turn in CarPlay" loading="lazy">
-      <figcaption><span>Photo</span> The head-up display, with lanes · <span>Inset</span> The same turn in CarPlay</figcaption>
     </figure>
   </section>
 
   <section class="section" id="hardware">
-    <div class="label">Hardware</div>
     <h2>Works With Bluelink Alone.</h2>
-    <p class="sub">Unlock live data and in-car features with two optional adapters.</p>
+    <p class="sub">Two optional adapters add live data and in-car features.</p>
     <div class="needs">
       <div class="head"><span>Feature</span><span>What It Needs</span></div>
       <div><b>Remote control and status</b><span class="tag">Bluelink</span></div>
       <div><b>Live charge, power curves and trips</b><span class="tag">OBD-II Adapter</span></div>
       <div><b>CarPlay navigation</b><span class="tag">OBD-II Adapter</span></div>
+      <div><b>Walk-Away Lock and Approach Unlock</b><span class="tag">Harness Adapter</span></div>
       <div><b>Battery preconditioning</b><span class="tag">Harness Adapter</span></div>
       <div><b>Cluster and HUD directions</b><span class="tag">OBD-II</span><span class="plus">+</span><span class="tag">Harness</span></div>
     </div>
     <div class="adapters">
       <div><h3>OBD-II Adapter</h3><p>Plug any Bluetooth LE ELM327 adapter into the port under the dash.</p><a href="docs/hardware.html#obd">Setup Guide →</a></div>
-      <div><h3>Harness Adapter</h3><p>Install the Ioniq5_CAN harness behind the head unit, running the Numen WiCAN firmware.</p><a href="https://github.com/tylerharvey/Ioniq5_CAN">Get the Harness Kit ↗</a></div>
+      <div><h3>Harness Adapter</h3><p>Install the Ioniq5_CAN harness behind the head unit, with a WiCAN on the harness running the Numen firmware.</p><a href="https://github.com/tylerharvey/Ioniq5_CAN">Get the Harness Kit ↗</a></div>
     </div>
   </section>
 
   <section class="section"><div class="row">
     <div>
-      <div class="label">Everywhere</div>
       <h2>Beyond the App.</h2>
-      <p class="sub">Access your car's live status from your Lock Screen, Home Screen and wrist.</p>
+      <p class="sub">Your car's status on the Lock Screen, Home Screen and Apple Watch.</p>
       <ul class="facts">
         <li><b>Live Activities</b><p>Follow charging, climate and battery warm-up in the Dynamic Island and CarPlay.</p></li>
-        <li><b>Widgets and Apple Watch</b><p>Check status and send commands without opening the app.</p></li>
-        <li><b>Shortcuts and Walk-Away Lock</b><p>Run commands with Siri, and lock the car automatically as you walk away.</p></li>
+        <li><b>Widgets and Apple Watch</b><p>Check status and send commands without opening the app. Pick the buttons on the medium widget.</p></li>
+        <li><b>Charge Schedules</b><p>Set off-peak charging windows and a ready-by time from your phone.</p></li>
       </ul>
     </div>
     <div class="stage center"><img src="images/live-activities.png" alt="Charging, climate and preconditioning Live Activities" loading="lazy" width="748" height="836"></div>
@@ -140,6 +193,12 @@
   <a class="join" id="early-access" href="docs/getting-started.html#join">
     <div><h2>Join the Early Beta.</h2><p>Anyone can download Numen from TestFlight. Spots open a few at a time, so you may wait in line for a bit. All you need is an iPhone on iOS 27.</p></div>
     <span class="join-cta">How to Join →</span>
+  </a>
+
+  <a class="support" href="https://buymeacoffee.com/jacobpantuso" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5v2.5M12 3.5v2.5"/></svg>
+    <span>I love building experiences that make owning an EV a little better, and Numen will always be free because of that. If you are enjoying Numen, a coffee helps keep it going, and I appreciate every bit of support for the time that goes into it.</span>
+    <b>Buy Me a Coffee →</b>
   </a>
 
 </main>
