@@ -339,13 +339,12 @@ video { display: block; max-width: 100%; height: auto; background: var(--stage);
 /* ---- Join card: one link, a lift and a border on hover ---- */
 a.join { color: var(--cream); border: 1px solid transparent; transition: transform .2s cubic-bezier(.2, .7, .2, 1), box-shadow .2s ease, border-color .2s ease; }
 a.join:hover { text-decoration: none; border-color: var(--signal); transform: translateY(-2px); box-shadow: 0 24px 48px -20px rgba(20, 22, 26, 0.45); }
-.join { margin-bottom: 40px; }
 .join-cta { justify-self: end; font-weight: 500; font-size: 17px; color: var(--signal); white-space: nowrap; }
 :root[data-color-scheme="dark"] a.join { color: var(--fg); }
 @media (prefers-color-scheme: dark) { :root:not([data-color-scheme="light"]) a.join { color: var(--fg); } }
 
-/* ---- Support line, after the join card ---- */
-.support { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 18px; align-items: center; margin-bottom: 96px; padding: 18px 22px; border: 1px solid var(--divider); border-radius: 16px; color: var(--fg-secondary); font-size: 15px; line-height: 1.5; transition: border-color .2s ease; }
+/* ---- Support line, above the hero ---- */
+.support { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 18px; align-items: center; margin-top: 28px; padding: 18px 22px; border: 1px solid var(--divider); border-radius: 16px; color: var(--fg-secondary); font-size: 15px; line-height: 1.5; transition: border-color .2s ease; }
 .support:hover { text-decoration: none; border-color: var(--fg-tertiary); }
 .support svg { width: 22px; height: 22px; color: var(--signal-text); }
 .support b { color: var(--signal-text); font-weight: 500; white-space: nowrap; }
