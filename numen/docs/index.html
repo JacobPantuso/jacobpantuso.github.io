@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/numen.css?v=20261225">
-<script src="../assets/numen.js?v=20261225" defer></script>
+<link rel="stylesheet" href="../assets/numen.css?v=20261231">
+<script src="../assets/numen.js?v=20261231" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -51,19 +51,20 @@
 
 <div class="paths">
   <a href="getting-started.html"><div><b>Getting Started</b><p>Join the beta, sign in to Bluelink and set up the app.</p></div><i>→</i></a>
-  <a href="hardware.html"><div><b>Hardware Setup</b><p>Install the OBD-II and harness adapters for live data and in-car features.</p></div><i>→</i></a>
+  <a href="hardware.html"><div><b>Hardware Setup</b><p>Choose an OBD-II adapter, the head unit link or a harness adapter, and set it up.</p></div><i>→</i></a>
   <a href="how-it-works.html"><div><b>How It Works</b><p>Where each reading comes from and how fresh it is.</p></div><i>→</i></a>
   <a href="troubleshooting.html"><div><b>Troubleshooting</b><p>The Developer menu, logs and bug reports.</p></div><i>→</i></a>
 </div>
 
 <h2 id="sources">How Numen Talks to Your Car</h2>
-<p>Numen combines up to three sources. Bluelink is all you need, and each adapter adds more, with the freshest reading always shown.</p>
+<p>Bluelink is all you need. Each piece of <a href="hardware.html">optional hardware</a> adds more.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Source</th><th>Works From</th><th>Used For</th></tr></thead>
   <tbody>
     <tr><td>Bluelink</td><td>Anywhere</td><td>Remote commands and the car's last reported status</td></tr>
-    <tr><td>OBD-II Adapter</td><td>At the car</td><td>Live charge, charge power, locks, doors, trips and regen. Required for CarPlay.</td></tr>
-    <tr><td>Harness Adapter</td><td>At the car</td><td>Battery preconditioning, walk-away locking, and directions on the cluster and HUD</td></tr>
+    <tr><td>OBD-II Adapter</td><td>At the car</td><td>Live charge, charge power, locks, doors, trips and regen. CarPlay needs this or the head unit link.</td></tr>
+    <tr><td>Head Unit Link</td><td>At the car, over CarPlay</td><td>Live charge, locks, doors, trips, battery preconditioning and walk-away locking</td></tr>
+    <tr><td>Harness Adapter</td><td>At the car</td><td>Battery preconditioning, walk-away locking, approach unlock, and directions on the cluster and HUD</td></tr>
   </tbody>
 </table></div>
 
